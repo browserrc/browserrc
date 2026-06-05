@@ -1,0 +1,3 @@
+## 2024-06-05 - Optimize Modifier Key Checking in KeyProcessor
+**Learning:** Checking for modifier keys using an Array's `includes` method (`['Shift', 'Control', 'Alt', 'Meta'].includes(...)`) inside frequently triggered event handlers like `processKeyEvent` and `handleKeyUp` causes continuous array allocation and O(n) lookups. In hot paths, this can add measurable overhead.
+**Action:** Replace inline array allocations with a module-level `Set` constant for modifier keys (`const MODIFIER_KEYS = new Set(['Shift', 'Control', 'Alt', 'Meta']);`) to provide O(1) lookups and prevent garbage collection churn. Always use module-level `Set`s for predefined key categorizations inside hot event paths.
