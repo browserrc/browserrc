@@ -351,12 +351,16 @@ function getSeparator(existingContent) {
      * @returns {string}
      */
     getFinalCode() {
-        // Prepend constants if any exist
-        const constantStatements = Array.from(this.constants.entries()).map(([name, value]) => `const ${name} = ${value};`);
-        if (constantStatements.length > 0) {
-            return constantStatements.join('\n') + '\n\n' + this.code;
+        // Performance optimization: Avoid intermediate array allocations (.map, Array.from)
+        // by building the constants string directly. This reduces memory pressure during build.
+        let finalCode = '';
+        if (this.constants.size > 0) {
+            for (const [name, value] of this.constants.entries()) {
+                finalCode += `const ${name} = ${value};\n`;
+            }
+            finalCode += '\n';
         }
-        return this.code;
+        return finalCode + this.code;
     }
 
     /**
