@@ -1,0 +1,3 @@
+## 2024-06-11 - Optimize Array Allocations in Code Generation
+**Learning:** In hot path code generation pipelines (like `getFinalCode` in `core/buildtime/code.js`), using chained array methods (e.g., `Array.from(map.entries()).map(...).join(...)`) can introduce severe memory allocation overhead and measurable latency, particularly when generating numerous constant statements.
+**Action:** Replace intermediate array allocations with direct string concatenation inside a `for...of` loop when building static strings from iterative sources (Maps, Sets), and utilize `.size` checks for O(1) early exits.
