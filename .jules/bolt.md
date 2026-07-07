@@ -1,0 +1,3 @@
+## 2024-07-07 - [Avoid unconditional context building on hot path]
+**Learning:** In `core/keyProcessor.js`, `processKeyInternal` calls `buildContextWithState()` unconditionally on every key press event. This function allocates an object and multiple function references. Since the context is primarily used by hooks (like `onKey`), computing it when there are no hooks active (`this.onKey.count === 0`) introduces unnecessary overhead on the hot path.
+**Action:** Always check if there are active hooks (e.g. `this.onKey.count > 0`) before invoking functions that allocate context objects on a high-frequency path like keypress.
