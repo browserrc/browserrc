@@ -1,0 +1,3 @@
+## 2024-08-04 - [Avoid Unnecessary Object Allocation on Hot Paths]
+**Learning:** `buildContextWithState` in `processKeyInternal` creates an expensive object that was unconditionally allocated on every single keystroke, causing significant slowdown during hot path execution.
+**Action:** Conditionally initialize object allocations on heavily-used paths, e.g. using `this.onKey.count > 0` before calling `buildContextWithState`, to avoid redundant path traversals and object instantiations when no hooks are active.
