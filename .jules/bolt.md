@@ -1,0 +1,3 @@
+## 2025-02-23 - [Object Allocation Overhead on Hot Paths]
+**Learning:** In `core/keyProcessor.js`, the `processKeyInternal` method was unconditionally invoking `this.buildContextWithState()` on every keystroke, which allocates a new object, arrays, and functions. This created significant garbage collection pressure on the high-frequency keypress hot path.
+**Action:** Always conditionally guard complex object allocations that are only required for active hooks or optional branches by checking if those branches will actually be executed (e.g., checking `this.onKey.count > 0` before building context).
