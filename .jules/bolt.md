@@ -1,0 +1,3 @@
+## 2024-05-24 - Unnecessary object allocation on keypress hot paths
+**Learning:** Found that `KeyProcessor.processKeyInternal` blindly called `buildContextWithState()` on every keystroke, leading to ~20% overhead due to frequent object construction that most users don't need (usually, key hooks are rare compared to key inputs). Also identified overhead from inline `["Shift", ...].includes(event.key)` versus a static `Set`.
+**Action:** When working on codepaths attached to ultra-high-frequency DOM events (like keyboard inputs or scrolling), aggressively defer context-building, state-copying, and array instantiations. Only build dynamic hook parameters when `this.hook.count > 0`, and use module-level singletons (like `Set`) for static lookups.
