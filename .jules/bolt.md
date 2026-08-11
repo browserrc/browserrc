@@ -1,0 +1,3 @@
+## 2024-08-11 - [Optimize KeyProcessor hot path by avoiding object allocation]
+**Learning:** In `core/keyProcessor.js`, the `processKeyInternal` function creates a full context object (`buildContextWithState`) on every keystroke to pass to `this.onKey` hooks. When there are no key listeners, this creates unnecessary object allocation overhead on the critical keypress hot path.
+**Action:** Conditionally construct the execution context and trigger the hooks only if there are registered listeners (`this.onKey.count > 0`). This significantly reduces processing time for regular key presses when hooks aren't used.
