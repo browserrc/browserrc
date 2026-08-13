@@ -1,0 +1,3 @@
+## 2024-05-19 - Conditional `buildContextWithState` on key press hot path
+**Learning:** `processKeyInternal` built a context object (`buildContextWithState`) unconditionally on every key press, even when there were no `onKey` hooks active. Since `buildContextWithState` is an expensive operation that collects the matched sequence and instantiates a new object, doing this on every key press introduces unnecessary object allocation overhead and garbage collection.
+**Action:** The object initialization should be wrapped in an `if (this.onKey.count > 0)` check to only build the context when necessary.
