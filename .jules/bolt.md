@@ -1,0 +1,3 @@
+## 2026-08-14 - [Avoid Unnecessary Object Allocation on Keypress Hot Path]
+**Learning:** In the `KeyProcessor` (specifically `processKeyInternal`), unconditionally building the event context (`this.buildContextWithState()`) and triggering the `onKey` hook when there are no active listeners caused a measurable performance penalty due to unnecessary object allocations and garbage collection on the extremely frequent keystroke hot path.
+**Action:** Always wrap expensive state-building and hook-triggering logic in high-frequency event handlers with a conditional check (e.g., `if (this.onKey.count > 0)`) to avoid doing work when no listeners are present.
