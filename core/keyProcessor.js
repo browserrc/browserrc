@@ -261,11 +261,13 @@ export class KeyProcessor {
    * Internal processing with full hook support
    */
   processKeyInternal(key, event) {
-    const ctx = this.buildContextWithState();
-    const results = this.onKey.trigger(ctx, key, event);
-    for (const result of results) {
-      if (result === true) return false; // Consume
-      if (result === false) return true; // Forward
+    if (this.onKey.count > 0) {
+      const ctx = this.buildContextWithState();
+      const results = this.onKey.trigger(ctx, key, event);
+      for (const result of results) {
+        if (result === true) return false; // Consume
+        if (result === false) return true; // Forward
+      }
     }
 
     // Force execute on ambiguous node
